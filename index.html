@@ -1,0 +1,303 @@
+
+
+
+  
+  
+  
+  
+
+
+
+
+  
+  
+
+    
+
+      
+골프장 예약 화면
+
+      대한민국
+    
+
+  
+
+  
+  
+    
+    
+
+      
+
+        
+
+          
+
+            지역 (시/도)
+            
+              전국
+              서울
+              경기
+              인천
+              강원
+              충북
+              충남
+              전북
+              전남
+              경북
+              경남
+              부산
+              대구
+              울산
+              제주
+            
+          
+
+          
+
+            라운드 일자
+            
+          
+
+        
+
+        
+
+          
+
+            홀 수
+            
+
+              18홀
+              9홀
+            
+
+          
+
+          
+
+            시간대
+            
+
+              오전
+              오후
+            
+
+          
+
+        
+
+        
+
+          
+
+            인원
+            
+              4
+              3
+              2
+            
+          
+
+          
+
+            최대 그린피 (₩)
+            
+          
+
+        
+
+        
+
+          검색
+          ↻
+        
+
+      
+
+
+  <div class="card pad">
+    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px">
+      <div style="font-weight:700">검색 결과</div>
+      <small id="result-count" class="i-sub">0개</small>
+    </div>
+    <div id="results" class="list"></div>
+  </div>
+</section>
+
+<!-- BOOKINGS TAB -->
+<section id="tab-bookings" class="tab hidden">
+  <div class="card pad">
+    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px">
+      <div style="font-weight:700">나의 예약</div>
+      <button id="btn-refresh-bookings" class="btn" style="height:36px">새로 고침</button>
+    </div>
+    <div id="my-bookings" class="list"></div>
+  </div>
+</section>
+
+<!-- SETTINGS TAB -->
+<section id="tab-settings" class="tab hidden">
+  <div class="card pad">
+    <div style="display:flex;align-items:center;justify-content:space-between">
+      <div>
+        <div style="font-weight:700">실제 API 연결</div>
+        <div class="i-sub">가능 시 예약 API에 연결하여 실예약 처리</div>
+      </div>
+      <label class="seg"><button id="toggle-api" class="active" data-value="off">OFF</button><button data-value="on">ON</button></label>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <div class="field">
+        <label>API Base URL</label>
+        <input id="api-base" class="btn" placeholder="https://example.com/api" />
+      </div>
+      <div class="field">
+        <label>API Key (선택)</label>
+        <input id="api-key" class="btn" placeholder="헤더 X-API-Key" />
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button id="btn-save-settings" class="btn success" style="flex:1">저장</button>
+      <button id="btn-test-conn" class="btn" style="width:120px">연결 테스트</button>
+    </div>
+    <div id="conn-status" class="i-sub" style="margin-top:8px"></div>
+  </div>
+
+  <div class="card pad">
+    <div style="font-weight:700; margin-bottom:8px">개발자 안내</div>
+    <ul style="margin:0; padding-left:18px; line-height:1.6">
+      <li>API 모드 ON 시 다음 엔드포인트가 호출됩니다.</li>
+      <li><code>GET {base}/courses?region=&amp;date=&amp;holes=&amp;players=&amp;period=&amp;maxPrice=</code></li>
+      <li><code>GET {base}/courses/{id}/teetimes?date=&amp;period=</code></li>
+      <li><code>POST {base}/reservations</code> (body: { courseId, teeTime, players, name, phone })</li>
+      <li>헤더: <code>Content-Type: application/json</code>, 선택: <code>X-API-Key</code></li>
+      <li>API 미연결 시 로컬 Mock 데이터/LocalStorage로 동작합니다.</li>
+    </ul>
+  </div>
+</section>
+
+
+  
+  
+  
+    
+
+      검색
+      예약내역
+      설정
+    
+
+  
+
+
+
+
+
+  
+
+    
+
+
+    
+
+      
+
+        
+CC
+
+        
+
+          
+코스명
+
+          
+지역 · 18홀
+
+        
+
+        ✕
+      
+
+      
+소개 문구
+
+
+  <div class="row" style="margin-top:12px">
+    <div class="field">
+      <label>조회 일자</label>
+      <input id="sheet-date" class="btn" type="date" />
+    </div>
+    <div class="field">
+      <label>시간대</label>
+      <div class="seg" id="sheet-period">
+        <button data-value="AM" class="active">오전</button>
+        <button data-value="PM">오후</button>
+      </div>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-top:8px">
+    <div style="font-weight:700">예약 현황</div>
+    <button id="btn-refresh-tee" class="btn" style="height:36px">새로 고침</button>
+  </div>
+  <div id="tee-grid" class="grid" style="margin-top:8px"></div>
+</div>
+
+
+  
+
+
+
+
+
+
+  
+
+    
+예약 확인
+
+    
+
+      
+코스명
+
+      
+2025-01-01(오전) 07:30 · 4인
+
+      
+
+        
+
+          예약자 이름
+          
+        
+
+        
+
+          휴대폰 번호
+          
+        
+
+      
+
+      
+결제는 현장/제휴몰 정책에 따릅니다.
+
+    
+
+    
+
+      취소
+      예약하기
+    
+
+  
+
+
+
+
+완료
+
+
+
+
+
